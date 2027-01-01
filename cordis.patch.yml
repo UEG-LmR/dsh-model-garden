@@ -1,0 +1,4 @@
+# Mounts the model cockpit as a browser contribution for this profile.
+- insert:
+    - id: model-garden
+      name: 'dsh-model-garden'

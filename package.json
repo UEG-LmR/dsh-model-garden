@@ -1,0 +1,68 @@
+{
+  "name": "dsh-model-garden",
+  "version": "1.1.0",
+  "description": "AI-generated multi-provider model cockpit for the DeepSeek Harness composer: provider cards side by side, instant search, reasoning effort slider, Agent Teams switch and favorites. 本模块由 AI 生成。",
+  "type": "module",
+  "main": "./host.js",
+  "icon": "./icon.svg",
+  "license": "SEE LICENSE IN LICENSE",
+  "engines": {
+    "dsh": "^0.3.0-rc.3"
+  },
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "model-selector",
+    "model-garden",
+    "agent-teams",
+    "ai-generated"
+  ],
+  "exports": {
+    ".": "./host.js",
+    "./client": "./client.js",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "host.js",
+    "client.js",
+    "cordis.patch.yml",
+    "README.md",
+    "README.en.md",
+    "LICENSE",
+    "locale",
+    "docs",
+    "icon.svg"
+  ],
+  "scripts": {
+    "build": "node build-client.mjs",
+    "check": "node check.mjs",
+    "test": "node --test tests/*.test.mjs"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-locale",
+        "@deepseek-ai/dsh-client-ui-conversation",
+        "@deepseek-ai/dsh-client-ui-model-selection",
+        "@deepseek-ai/dsh-client-ui-agent-team"
+      ]
+    }
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/UEG-LmR/dsh-model-garden.git"
+  },
+  "homepage": "https://github.com/UEG-LmR/dsh-model-garden#readme",
+  "bugs": {
+    "url": "https://github.com/UEG-LmR/dsh-model-garden/issues"
+  }
+}
